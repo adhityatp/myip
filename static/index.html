@@ -77,7 +77,6 @@
   .row .v { text-align: right; word-break: break-word; }
   .row a { color: var(--accent); text-decoration: none; }
   .row a:hover { text-decoration: underline; }
-  .uat { font-size: .78rem; color: var(--muted); text-align: center; margin-top: 4px; }
   .endpoints { font-size: .8rem; color: var(--muted); line-height: 1.9; }
   .endpoints code {
     background: var(--chip); padding: 2px 7px; border-radius: 6px;
@@ -130,7 +129,6 @@
   </div>
 
   <div class="error" id="err"></div>
-  <div class="uat" id="uat"></div>
 
   <div class="card endpoints" style="margin-top:14px">
     <b>API endpoints:</b><br>
@@ -257,11 +255,6 @@ async function load() {
 
     renderFamily(4, d.ipv4, fam === 4, reason4);
     renderFamily(6, d.ipv6, fam === 6, reason6);
-
-    let note = `Koneksi server-mu: ${conn.ip} (IPv${fam})`;
-    if (conn.on_lan) note += " — via LAN, IP publik mengikuti router";
-    if (conn.nat64_ipv4) note += ` — NAT64, IPv4 tertanam: ${conn.nat64_ipv4}`;
-    $("uat").textContent = note;
   } catch (e) {
     $("err").textContent = "Gagal mendeteksi: " + e.message;
     for (const n of [4, 6]) {
